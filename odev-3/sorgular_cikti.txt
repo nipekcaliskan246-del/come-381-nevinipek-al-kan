@@ -1,0 +1,113 @@
+-- Q1: Fiyatı 50 TL'den yüksek ürünleri pahalıdan ucuza sırala.
+-- Ne işe yarar: Kafenin en pahalı ürünlerini görüp fiyatlandırmayı değerlendirmeyi sağlar.
+SELECT name, price
+FROM product
+WHERE price > 50
+ORDER BY price DESC;
+     name     | price 
+--------------+-------
+ Club Sandviç | 90.00
+ Cheesecake   | 85.00
+ Tost         | 70.00
+ Latte        | 60.00
+(4 sat�r)
+
+-- Q2: 'YBS' bölümündeki müşterilerin adlarını alfabetik sırala.
+-- Ne işe yarar: YBS öğrencilerinin listesini düzenli biçimde verir.
+SELECT full_name
+FROM customer
+WHERE department = 'YBS'
+ORDER BY full_name;
+  full_name  
+-------------
+ Ayşe Demir
+ Elif Yıldız
+ Emre Şahin
+ Mehmet Kaya
+(4 sat�r)
+
+-- Q3: Her siparişin numarasını, tarihini ve müşterinin adını listele.
+-- Ne işe yarar: Hangi siparişi kimin, ne zaman verdiğini tek tabloda gösterir.
+SELECT o.order_id, o.order_date, c.full_name
+FROM orders o
+INNER JOIN customer c ON c.customer_id = o.customer_id;
+ order_id | order_date |  full_name   
+----------+------------+--------------
+        1 | 2026-11-02 | Ayşe Demir
+        2 | 2026-11-02 | Mehmet Kaya
+        3 | 2026-11-03 | Ayşe Demir
+        4 | 2026-11-04 | Elif Yıldız
+        5 | 2026-11-05 | Can Arslan
+        6 | 2026-11-05 | Zeynep Aksoy
+        7 | 2026-11-09 | Ayşe Demir
+        8 | 2026-11-10 | Burak Çelik
+        9 | 2026-11-11 | Mehmet Kaya
+       10 | 2026-11-12 | Selin Öztürk
+       11 | 2026-11-16 | Elif Yıldız
+       12 | 2026-11-17 | Zeynep Aksoy
+(12 sat�r)
+
+-- Q4: Her sipariş kaleminin ürün adını ve adedini listele.
+-- Ne işe yarar: Hangi üründen kaç adet satıldığını ürün adıyla görmeyi sağlar.
+SELECT p.name, oi.quantity
+FROM order_item oi
+INNER JOIN product p ON p.product_id = oi.product_id;
+     name     | quantity 
+--------------+----------
+ Latte        |        1
+ Cheesecake   |        1
+ Çay          |        2
+ Tost         |        1
+ Türk Kahvesi |        1
+ Buzlu Çay    |        1
+ Club Sandviç |        1
+ Limonata     |        1
+ Çay          |        1
+ Cheesecake   |        2
+ Latte        |        2
+ Tost         |        1
+ Limonata     |        2
+ Club Sandviç |        1
+ Türk Kahvesi |        1
+ Cheesecake   |        1
+ Latte        |        1
+ Buzlu Çay    |        2
+ Tost         |        1
+ Çay          |        1
+ Limonata     |        1
+ Cheesecake   |        1
+ Türk Kahvesi |        2
+ Club Sandviç |        1
+ Latte        |        1
+(25 sat�r)
+
+-- Q5: Her müşterinin kaç sipariş verdiğini müşteri adıyla listele.
+-- Ne işe yarar: En sadık müşterileri belirlemeye yarar.
+SELECT c.full_name, COUNT(o.order_id) AS siparis_sayisi
+FROM customer c
+INNER JOIN orders o ON o.customer_id = c.customer_id
+GROUP BY c.customer_id, c.full_name;
+  full_name   | siparis_sayisi 
+--------------+----------------
+ Can Arslan   |              1
+ Burak Çelik  |              1
+ Mehmet Kaya  |              2
+ Elif Yıldız  |              2
+ Zeynep Aksoy |              2
+ Selin Öztürk |              1
+ Ayşe Demir   |              3
+(7 sat�r)
+
+-- Q6: Her ürün kategorisinin ortalama fiyatını bul.
+-- Ne işe yarar: Hangi kategorinin ortalamada pahalı olduğunu gösterir.
+SELECT category, AVG(price) AS ortalama_fiyat
+FROM product
+GROUP BY category;
+   category   |   ortalama_fiyat    
+--------------+---------------------
+ Soğuk İçecek | 35.0000000000000000
+ Sıcak İçecek | 38.3333333333333333
+ Sandviç      | 80.0000000000000000
+ Tatlı        | 85.0000000000000000
+(4 sat�r)
+
