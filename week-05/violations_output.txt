@@ -1,0 +1,212 @@
+=== PREPARATION ===
+TRUNCATE TABLE
+INSERT 0 2
+INSERT 0 2
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+=== TEST 1: NOT NULL opera.title - Expected 23502 ===
+psql:week-05/violations.sql:41: ERROR:  23502: null value in column "title" of relation "opera" violates not-null constraint
+DETAIL:  Failing row contains (3, null, Verdi, 120, null).
+SCHEMA NAME:  public
+TABLE NAME:  opera
+COLUMN NAME:  title
+LOCATION:  ExecConstraints, execMain.c:1913
+=== TEST 2: NOT NULL opera.composer - Expected 23502 ===
+psql:week-05/violations.sql:47: ERROR:  23502: null value in column "composer" of relation "opera" violates not-null constraint
+DETAIL:  Failing row contains (4, Aida, null, 120, null).
+SCHEMA NAME:  public
+TABLE NAME:  opera
+COLUMN NAME:  composer
+LOCATION:  ExecConstraints, execMain.c:1913
+=== TEST 3: NOT NULL opera.duration_minutes - Expected 23502 ===
+psql:week-05/violations.sql:53: ERROR:  23502: null value in column "duration_minutes" of relation "opera" violates not-null constraint
+DETAIL:  Failing row contains (5, Otello, Verdi, null, null).
+SCHEMA NAME:  public
+TABLE NAME:  opera
+COLUMN NAME:  duration_minutes
+LOCATION:  ExecConstraints, execMain.c:1913
+=== TEST 4: NOT NULL artist.full_name - Expected 23502 ===
+psql:week-05/violations.sql:58: ERROR:  23502: null value in column "full_name" of relation "artist" violates not-null constraint
+DETAIL:  Failing row contains (3, null, Soprano, null).
+SCHEMA NAME:  public
+TABLE NAME:  artist
+COLUMN NAME:  full_name
+LOCATION:  ExecConstraints, execMain.c:1913
+=== TEST 5: NOT NULL artist.role - Expected 23502 ===
+psql:week-05/violations.sql:63: ERROR:  23502: null value in column "role" of relation "artist" violates not-null constraint
+DETAIL:  Failing row contains (4, Missing Role, null, null).
+SCHEMA NAME:  public
+TABLE NAME:  artist
+COLUMN NAME:  role
+LOCATION:  ExecConstraints, execMain.c:1913
+=== TEST 6: NOT NULL performance.opera_id - Expected 23502 ===
+psql:week-05/violations.sql:69: ERROR:  23502: null value in column "opera_id" of relation "performance" violates not-null constraint
+DETAIL:  Failing row contains (2, null, 2026-12-02, 19:00:00, Small Hall).
+SCHEMA NAME:  public
+TABLE NAME:  performance
+COLUMN NAME:  opera_id
+LOCATION:  ExecConstraints, execMain.c:1913
+=== TEST 7: NOT NULL performance.performance_date - Expected 23502 ===
+psql:week-05/violations.sql:75: ERROR:  23502: null value in column "performance_date" of relation "performance" violates not-null constraint
+DETAIL:  Failing row contains (3, 1, null, 19:00:00, Small Hall).
+SCHEMA NAME:  public
+TABLE NAME:  performance
+COLUMN NAME:  performance_date
+LOCATION:  ExecConstraints, execMain.c:1913
+=== TEST 8: NOT NULL performance.performance_time - Expected 23502 ===
+psql:week-05/violations.sql:81: ERROR:  23502: null value in column "performance_time" of relation "performance" violates not-null constraint
+DETAIL:  Failing row contains (4, 1, 2026-12-02, null, Small Hall).
+SCHEMA NAME:  public
+TABLE NAME:  performance
+COLUMN NAME:  performance_time
+LOCATION:  ExecConstraints, execMain.c:1913
+=== TEST 9: NOT NULL performance.venue - Expected 23502 ===
+psql:week-05/violations.sql:87: ERROR:  23502: null value in column "venue" of relation "performance" violates not-null constraint
+DETAIL:  Failing row contains (5, 1, 2026-12-02, 19:00:00, null).
+SCHEMA NAME:  public
+TABLE NAME:  performance
+COLUMN NAME:  venue
+LOCATION:  ExecConstraints, execMain.c:1913
+=== TEST 10: NOT NULL customer.full_name - Expected 23502 ===
+psql:week-05/violations.sql:92: ERROR:  23502: null value in column "full_name" of relation "customer" violates not-null constraint
+DETAIL:  Failing row contains (2, null, missingname@example.com, null).
+SCHEMA NAME:  public
+TABLE NAME:  customer
+COLUMN NAME:  full_name
+LOCATION:  ExecConstraints, execMain.c:1913
+=== TEST 11: NOT NULL customer.email - Expected 23502 ===
+psql:week-05/violations.sql:97: ERROR:  23502: null value in column "email" of relation "customer" violates not-null constraint
+DETAIL:  Failing row contains (3, Missing Email, null, null).
+SCHEMA NAME:  public
+TABLE NAME:  customer
+COLUMN NAME:  email
+LOCATION:  ExecConstraints, execMain.c:1913
+=== TEST 12: NOT NULL ticket.performance_id - Expected 23502 ===
+psql:week-05/violations.sql:103: ERROR:  23502: null value in column "performance_id" of relation "ticket" violates not-null constraint
+DETAIL:  Failing row contains (2, null, 1, B1, 100.00, 2026-11-01, null).
+SCHEMA NAME:  public
+TABLE NAME:  ticket
+COLUMN NAME:  performance_id
+LOCATION:  ExecConstraints, execMain.c:1913
+=== TEST 13: NOT NULL ticket.customer_id - Expected 23502 ===
+psql:week-05/violations.sql:109: ERROR:  23502: null value in column "customer_id" of relation "ticket" violates not-null constraint
+DETAIL:  Failing row contains (3, 1, null, B2, 100.00, 2026-11-01, null).
+SCHEMA NAME:  public
+TABLE NAME:  ticket
+COLUMN NAME:  customer_id
+LOCATION:  ExecConstraints, execMain.c:1913
+=== TEST 14: NOT NULL ticket.seat_number - Expected 23502 ===
+psql:week-05/violations.sql:115: ERROR:  23502: null value in column "seat_number" of relation "ticket" violates not-null constraint
+DETAIL:  Failing row contains (4, 1, 1, null, 100.00, 2026-11-01, null).
+SCHEMA NAME:  public
+TABLE NAME:  ticket
+COLUMN NAME:  seat_number
+LOCATION:  ExecConstraints, execMain.c:1913
+=== TEST 15: NOT NULL ticket.ticket_price - Expected 23502 ===
+psql:week-05/violations.sql:121: ERROR:  23502: null value in column "ticket_price" of relation "ticket" violates not-null constraint
+DETAIL:  Failing row contains (5, 1, 1, B3, null, 2026-11-01, null).
+SCHEMA NAME:  public
+TABLE NAME:  ticket
+COLUMN NAME:  ticket_price
+LOCATION:  ExecConstraints, execMain.c:1913
+=== TEST 16: NOT NULL ticket.purchase_date - Expected 23502 ===
+psql:week-05/violations.sql:127: ERROR:  23502: null value in column "purchase_date" of relation "ticket" violates not-null constraint
+DETAIL:  Failing row contains (6, 1, 1, B4, 100.00, null, null).
+SCHEMA NAME:  public
+TABLE NAME:  ticket
+COLUMN NAME:  purchase_date
+LOCATION:  ExecConstraints, execMain.c:1913
+=== TEST 17: UNIQUE customer.email - Expected 23505 ===
+psql:week-05/violations.sql:133: ERROR:  23505: duplicate key value violates unique constraint "uq_customer_email"
+DETAIL:  Key (email)=(test@example.com) already exists.
+SCHEMA NAME:  public
+TABLE NAME:  customer
+CONSTRAINT NAME:  uq_customer_email
+LOCATION:  _bt_check_unique, nbtinsert.c:670
+=== TEST 18: UNIQUE ticket(performance_id, seat_number) - Expected 23505 ===
+psql:week-05/violations.sql:140: ERROR:  23505: duplicate key value violates unique constraint "uq_ticket_performance_seat"
+DETAIL:  Key (performance_id, seat_number)=(1, A1) already exists.
+SCHEMA NAME:  public
+TABLE NAME:  ticket
+CONSTRAINT NAME:  uq_ticket_performance_seat
+LOCATION:  _bt_check_unique, nbtinsert.c:670
+=== TEST 19: CHECK opera.duration_minutes - Expected 23514 ===
+psql:week-05/violations.sql:146: ERROR:  23514: new row for relation "opera" violates check constraint "chk_opera_duration_range"
+DETAIL:  Failing row contains (6, Invalid Duration, Composer, 0, null).
+SCHEMA NAME:  public
+TABLE NAME:  opera
+CONSTRAINT NAME:  chk_opera_duration_range
+LOCATION:  ExecConstraints, execMain.c:1963
+=== TEST 20: CHECK artist.role - Expected 23514 ===
+psql:week-05/violations.sql:152: ERROR:  23514: new row for relation "artist" violates check constraint "chk_artist_role_allowed"
+DETAIL:  Failing row contains (5, Invalid Artist, Painter, null).
+SCHEMA NAME:  public
+TABLE NAME:  artist
+CONSTRAINT NAME:  chk_artist_role_allowed
+LOCATION:  ExecConstraints, execMain.c:1963
+=== TEST 21: CHECK ticket.ticket_price - Expected 23514 ===
+psql:week-05/violations.sql:159: ERROR:  23514: new row for relation "ticket" violates check constraint "chk_ticket_price_range"
+DETAIL:  Failing row contains (8, 1, 1, C1, -10.00, 2026-11-02, null).
+SCHEMA NAME:  public
+TABLE NAME:  ticket
+CONSTRAINT NAME:  chk_ticket_price_range
+LOCATION:  ExecConstraints, execMain.c:1963
+=== TEST 22: CHECK ticket.valid_until - Expected 23514 ===
+psql:week-05/violations.sql:166: ERROR:  23514: new row for relation "ticket" violates check constraint "chk_ticket_validity_dates"
+DETAIL:  Failing row contains (9, 1, 1, C2, 100.00, 2026-11-10, 2026-11-09).
+SCHEMA NAME:  public
+TABLE NAME:  ticket
+CONSTRAINT NAME:  chk_ticket_validity_dates
+LOCATION:  ExecConstraints, execMain.c:1963
+=== TEST 23: FOREIGN KEY performance.opera_id - Expected 23503 ===
+psql:week-05/violations.sql:173: ERROR:  23503: insert or update on table "performance" violates foreign key constraint "fk_performance_opera"
+DETAIL:  Key (opera_id)=(9999) is not present in table "opera".
+SCHEMA NAME:  public
+TABLE NAME:  performance
+CONSTRAINT NAME:  fk_performance_opera
+LOCATION:  ri_ReportViolation, ri_triggers.c:2539
+=== TEST 24: FOREIGN KEY opera referenced by performance - Expected 23503 ===
+psql:week-05/violations.sql:178: ERROR:  23503: update or delete on table "opera" violates foreign key constraint "fk_performance_opera" on table "performance"
+DETAIL:  Key (opera_id)=(1) is still referenced from table "performance".
+SCHEMA NAME:  public
+TABLE NAME:  performance
+CONSTRAINT NAME:  fk_performance_opera
+LOCATION:  ri_ReportViolation, ri_triggers.c:2553
+=== TEST 25: CHECK boundary duration = 1 - Expected OK ===
+INSERT 0 1
+=== TEST 26: CHECK boundary same dates - Expected OK ===
+INSERT 0 1
+=== TEST 27: NULL valid_until - Expected OK ===
+INSERT 0 1
+=== ALL VIOLATION TESTS FINISHED ===
+=== TEST 28: FOREIGN KEY opera_cast.opera_id - Expected 23503 ===
+psql:week-05/violations.sql:206: ERROR:  23503: insert or update on table "opera_cast" violates foreign key constraint "fk_opera_cast_opera"
+DETAIL:  Key (opera_id)=(9999) is not present in table "opera".
+SCHEMA NAME:  public
+TABLE NAME:  opera_cast
+CONSTRAINT NAME:  fk_opera_cast_opera
+LOCATION:  ri_ReportViolation, ri_triggers.c:2539
+=== TEST 29: FOREIGN KEY opera_cast.artist_id - Expected 23503 ===
+psql:week-05/violations.sql:212: ERROR:  23503: insert or update on table "opera_cast" violates foreign key constraint "fk_opera_cast_artist"
+DETAIL:  Key (artist_id)=(9999) is not present in table "artist".
+SCHEMA NAME:  public
+TABLE NAME:  opera_cast
+CONSTRAINT NAME:  fk_opera_cast_artist
+LOCATION:  ri_ReportViolation, ri_triggers.c:2539
+=== TEST 30: FOREIGN KEY ticket.performance_id - Expected 23503 ===
+psql:week-05/violations.sql:219: ERROR:  23503: insert or update on table "ticket" violates foreign key constraint "fk_ticket_performance"
+DETAIL:  Key (performance_id)=(9999) is not present in table "performance".
+SCHEMA NAME:  public
+TABLE NAME:  ticket
+CONSTRAINT NAME:  fk_ticket_performance
+LOCATION:  ri_ReportViolation, ri_triggers.c:2539
+=== TEST 31: FOREIGN KEY ticket.customer_id - Expected 23503 ===
+psql:week-05/violations.sql:226: ERROR:  23503: insert or update on table "ticket" violates foreign key constraint "fk_ticket_customer"
+DETAIL:  Key (customer_id)=(9999) is not present in table "customer".
+SCHEMA NAME:  public
+TABLE NAME:  ticket
+CONSTRAINT NAME:  fk_ticket_customer
+LOCATION:  ri_ReportViolation, ri_triggers.c:2539
+=== ALL VIOLATION TESTS FINISHED ===
